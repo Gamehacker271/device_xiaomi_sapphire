@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <!-- Remotes -->
+    <remote name="gamehacker271" fetch="https://github.com/Gamehacker271" />
+    <remote name="theangelplace" fetch="https://github.com/The-Angel-Place-Sapphire" />
+
+    <!-- Replace PixelOS qcom-caf/common (upstream lacks bengal + _515 -> sm6225 mapping) -->
+    <remove-project name="PixelOS-External/android_hardware_qcom-caf_common" />
+
+    <!-- Device / Kernel / Vendor (Gamehacker271 forks) -->
+    <project path="device/xiaomi/sapphire" name="device_xiaomi_sapphire" remote="gamehacker271" revision="pixelos-17" />
+    <project path="device/xiaomi/sapphire-kernel" name="device_xiaomi_sapphire-kernel" remote="gamehacker271" revision="lineage-24.0" />
+    <project path="vendor/xiaomi/sapphire" name="vendor_xiaomi_sapphire" remote="gamehacker271" revision="lineage-24.0" />
+
+    <!-- Xiaomi & Extras -->
+    <project path="device/xiaomi/sepolicy" name="device_xiaomi_sepolicy" remote="theangelplace" revision="17" />
+    <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="theangelplace" revision="lineage-24.0" />
+    <project path="hardware/dolby" name="hardware_dolby" remote="theangelplace" revision="17" />
+    <project path="packages/apps/XiaomiParts" name="packages_apps_XiaomiParts" remote="theangelplace" revision="16.2" />
+    <project path="device/xiaomi/miuicamera-sapphire" name="device_xiaomi_miuicamera-sapphire" remote="theangelplace" revision="lineage-24.0" />
+    <project path="vendor/xiaomi/miuicamera-sapphire" name="vendor_xiaomi_miuicamera-sapphire" remote="theangelplace" revision="lineage-24.0" />
+
+    <!-- Qualcomm CAF Common -->
+    <project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="theangelplace" revision="lineage-23.2" groups="qcom">
+        <!-- add guard for AOSP hardware/qcom dir -->
+        <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+        <!-- add guards for CAF repositories -->
+        <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+        <!-- sm6225 guards -->
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+        <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
+    </project>
+
+    <!-- SM6225 HALs -->
+    <project path="hardware/qcom-caf/sm6225/audio/agm" name="vendor_qcom_opensource_agm" remote="theangelplace" revision="lineage-23.2-caf-sm6225" />
+    <project path="hardware/qcom-caf/sm6225/audio/pal" name="vendor_qcom_opensource_arpal-lx" remote="theangelplace" revision="lineage-23.2-caf-sm6225" />
+    <project path="hardware/qcom-caf/sm6225/audio/primary-hal" name="hardware_qcom_audio" remote="theangelplace" revision="lineage-22.0-caf-sm6225" />
+    <project path="hardware/qcom-caf/sm6225/data-ipa-cfg-mgr" name="vendor_qcom_opensource_data-ipa-cfg-mgr" remote="theangelplace" revision="lineage-23.2-caf-sm6225" />
+    <project path="hardware/qcom-caf/sm6225/dataipa" name="vendor_qcom_opensource_dataipa" remote="theangelplace" revision="lineage-23.2-caf-sm6225" />
+    <project path="hardware/qcom-caf/sm6225/display" name="hardware_qcom_display" remote="theangelplace" revision="lineage-22.0-caf-sm6225" />
+    <project path="hardware/qcom-caf/sm6225/media" name="hardware_qcom_media" remote="theangelplace" revision="lineage-23.2-caf-sm6225" />
+    <project path="device/qcom/sepolicy_vndr/sm6225" name="device_qcom_sepolicy_vndr" remote="theangelplace" revision="lineage-23.2-caf-sm6225" />
+</manifest>
