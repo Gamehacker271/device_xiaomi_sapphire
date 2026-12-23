@@ -440,9 +440,9 @@ PRODUCT_PACKAGES += \
     SystemUIResSapphire \
     WifiResSapphire
 
-# Overlays Lineage
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-lineage
+# Overlays Lineage (disabled on PixelOS: no lineage-sdk or Lineage Dialer/Settings resources)
+# DEVICE_PACKAGE_OVERLAYS += \
+#     $(LOCAL_PATH)/overlay-lineage
 
 # Device-specific settings
  PRODUCT_PACKAGES += \
