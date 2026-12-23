@@ -7,6 +7,8 @@
 
     <!-- Replace PixelOS qcom-caf/common (upstream lacks bengal + _515 -> sm6225 mapping) -->
     <remove-project name="PixelOS-External/android_hardware_qcom-caf_common" />
+    <!-- Remove unused PixelOS DolbyAtmos (collides with hardware/dolby preinstalled-packages-platform-dolby.xml) -->
+    <remove-project name="PixelOS-AOSP/android_packages_apps_DolbyAtmos" />
 
     <!-- Device / Kernel / Vendor (Gamehacker271 forks) -->
     <project path="device/xiaomi/sapphire" name="device_xiaomi_sapphire" remote="gamehacker271" revision="pixelos-17" />
