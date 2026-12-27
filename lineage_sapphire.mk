@@ -11,22 +11,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from sapphire device
 $(call inherit-product, device/xiaomi/sapphire/device.mk)
 
-# Inherit some common Lineage stuff.
+# Inherit some common DerpFest stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
-#Luanris Stuff
-TARGET_CUSTOM_UDFPS := true
-TARGET_USE_WALLPAPERS := true
-SURFACE_FLINGER_BOOST := true
-LUNARIS_BUILD_TYPE := OFFICIAL
-
-# Signed-keys
--include vendor/lunaris-priv/keys/keys.mk
 
 # Device configs
 TARGET_BOOT_ANIMATION_RES = 1080
 TARGET_HAS_UDFPS := true
-WITH_GMS ?= true
 
 PRODUCT_NAME := lineage_sapphire
 PRODUCT_DEVICE := sapphire
