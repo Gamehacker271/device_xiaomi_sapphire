@@ -58,7 +58,13 @@ curl -fsSL https://raw.githubusercontent.com/Gamehacker271/device_xiaomi_sapphir
 repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
 ```
 
-### 4. Build
+### 4. (Optional) Trim GApps to Core + Google Dialer & Contacts
+
+```bash
+bash device/xiaomi/sapphire/patches/derp16_core_gms.sh
+```
+
+### 5. Build
 
 ```bash
 source build/envsetup.sh
