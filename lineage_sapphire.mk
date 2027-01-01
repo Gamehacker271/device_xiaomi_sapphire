@@ -11,22 +11,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from sapphire device
 $(call inherit-product, device/xiaomi/sapphire/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
-
-#Luanris Stuff
-TARGET_CUSTOM_UDFPS := true
-TARGET_USE_WALLPAPERS := true
-SURFACE_FLINGER_BOOST := true
-LUNARIS_BUILD_TYPE := OFFICIAL
-
-# Signed-keys
--include vendor/lunaris-priv/keys/keys.mk
-
-# Device configs
-TARGET_BOOT_ANIMATION_RES = 1080
+# Synkaeon configs (must be set before inheriting common_full_phone.mk)
+WITH_GMS := true
+TARGET_USES_PICO_GAPPS := true
+TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_HAS_UDFPS := true
-WITH_GMS ?= true
+SURFACE_FLINGER_BOOST := true
+
+# Inherit some common Synkaeon stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 PRODUCT_NAME := lineage_sapphire
 PRODUCT_DEVICE := sapphire
